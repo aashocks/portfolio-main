@@ -1,32 +1,42 @@
 // ──────────────────────────────────────────────────────────────────────────
-// Personal content lives here. Anything marked CUSTOMIZE is sample text or a
-// placeholder that you should replace with your own information.
+// Personal content lives here. Anything marked CUSTOMIZE is text you should
+// replace with your own details.
 // ──────────────────────────────────────────────────────────────────────────
 
 export const site = {
   initials: 'AA',
+  name: 'Allen Aldrich',
+  title: 'Web Developer & Video Editor',
+  tagline:
+    'Building digital experiences and creating visual stories through technology, design, and creative editing.',
 
-  // CUSTOMIZE: your real email. While this still says the placeholder, the
-  // contact section shows it as plain text instead of a clickable mailto link.
   email: 'allenformento828@gmail.com',
 
-  // CUSTOMIZE: your location label (shown on the About image).
+  // CUSTOMIZE: shown on the About portrait and in the contact section.
   location: 'Philippines',
 
-  // The roles that cycle in the hero.
-  roles: ['Creative Developer', 'Frontend Developer', 'React Developer', 'Video Editor'],
+  intro:
+    "I'm a creative individual with a background in Information Technology and a passion for building digital experiences and producing engaging visual content. I enjoy combining technical problem-solving with creativity through web development and video editing.",
 
-  // CUSTOMIZE: your biography (About section).
-  bio: [
-    "I'm a creative developer who enjoys transforming ideas into functional, visually appealing digital experiences.",
-    'I focus on frontend development, responsive web design, and creating engaging visual content. I enjoy learning new technologies, solving problems, and continuously improving my craft.',
-  ],
-
-  // CUSTOMIZE: sample values. Replace with your own numbers.
-  stats: [
-    { value: '4', label: 'Projects Completed' },
-    { value: '12', label: 'Technologies Explored' },
-    { value: '2', label: 'Creative Specialties' },
+  // CUSTOMIZE: edit each block so it says exactly what is true for you.
+  // Add your school, degree and years to "Education" when you are ready.
+  facts: [
+    {
+      label: 'Education',
+      text: 'Background in Information Technology, where I built the foundation in programming, databases, and problem-solving that I use in my web projects.',
+    },
+    {
+      label: 'Technical interests',
+      text: 'Frontend development with React, responsive design, and full-stack applications with Node.js, Express, MongoDB, and real-time features.',
+    },
+    {
+      label: 'Creative interests',
+      text: 'Commercial and social content, cinematic storytelling, motion graphics, color grading, and sound design.',
+    },
+    {
+      label: 'Professional goals',
+      text: 'To keep growing as a web developer and video editor, and to work with brands and teams that need both a functional website and polished video content.',
+    },
   ],
 }
 

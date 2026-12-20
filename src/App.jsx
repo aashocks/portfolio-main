@@ -8,7 +8,10 @@ import ScrollProgress from './components/ScrollProgress'
 import About from './sections/About'
 import Contact from './sections/Contact'
 import Hero from './sections/Hero'
-import Projects from './sections/Projects'
+import Process from './sections/Process'
+import Skills from './sections/Skills'
+import VideoWork from './sections/VideoWork'
+import WebDev from './sections/WebDev'
 
 export default function App() {
   return (
@@ -26,7 +29,10 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Projects />
+        <VideoWork />
+        <Process />
+        <WebDev />
+        <Skills />
         <Contact />
       </main>
 

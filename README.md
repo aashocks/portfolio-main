@@ -1,16 +1,11 @@
-# AA — Creative Developer Portfolio
+# Allen Aldrich — Web Developer & Video Editor
 
-A dark, animated, responsive portfolio built with **React 19, Vite and Framer Motion**.
+A dark, cinematic, responsive portfolio built with **React 19, Vite and Framer Motion**.
 
-## Features
-- Sticky navbar with active-section indicator and mobile menu
-- Hero with staggered heading reveal, rotating roles and floating profile image
-- About section: bio, stats, skill groups and service cards
-- Projects: category filters, animated grid and a details modal (data lives in `src/data/projects.js`)
-- Contact form with validation, honeypot spam trap and EmailJS support (no fake "success" messages)
-- Scroll progress bar, back-to-top button, short loader, custom cursor (desktop only)
-- SEO/Open Graph tags, skip link, focus management, `prefers-reduced-motion` support
-- Responsive from 375px to 1440px+
+## Sections
+Hero with showreel · About · Selected Video Work (4 categories) · Behind the Edit (before/after slider) · Web Development · Skills & Software · Contact
+
+Plus: sticky navigation with an animated active indicator, scroll progress bar, back-to-top button, short loader, custom cursor (desktop mouse only), resume download, EmailJS contact form, SEO/Open Graph tags, keyboard-accessible modals, and `prefers-reduced-motion` support.
 
 ## Run it
 ```bash
@@ -20,47 +15,58 @@ npm run build      # production build in dist/
 npm run preview
 ```
 
-## Project structure
-```
-index.html
-.env.example
-public/favicon.svg
-src/
-  main.jsx  App.jsx
-  assets/    images/profile.svg, projects/*.svg   (placeholders)
-  components/ Navbar, Footer, Button, ProjectCard, ProjectModal, ...
-  sections/   Hero, About, Projects, Contact
-  data/       site.js, socialLinks.js, skills.js, projects.js
-  hooks/      useScrollProgress, useActiveSection
-  lib/        sendEmail.js
-  styles/     global, navbar, hero, about, projects, contact, components (.css)
-```
+## Add your video work
+Video cards and the showreel are **sample slots** until you add real media. Each one shows a "Sample" label and the exact file path to use; the label disappears automatically once a project has a `src` or `embed`.
+
+1. Open `src/data/videos.js`.
+2. For each project set `title`, `description`, `duration`, `software`, then either
+   - `src: '/video/commercial-01.mp4'` (put the file in `public/video/`), or
+   - `embed: 'https://www.youtube-nocookie.com/embed/VIDEO_ID'` (recommended for large videos).
+3. Optional: `thumbnail: '/video/thumbs/commercial-01.jpg'` and a short silent `preview` loop that plays on hover.
+4. The showreel at the top is the `showreel` object in the same file.
+
+Use only footage you shot or have the rights to use, edited by you.
+
+## Behind the Edit
+`src/data/process.js` controls the before/after slider (`before` / `after` images), the timeline screenshot, the sound-design clip, and the motion-graphics loop. Put files in `public/process/`.
+
+## Web projects
+Edit `src/data/projects.js`. Leave `liveUrl` or `githubUrl` as `''` to hide that button. Replace the placeholder artwork in `src/assets/projects/` with real screenshots and update the imports at the top of the file.
+
+## Skills and software
+`src/data/skills.js`. The `software` lists are empty on purpose: add only programs you actually use and they appear in the Skills section.
 
 ## Contact form (EmailJS)
-1. Create a free account at https://www.emailjs.com, add an email service and a template.
-2. Template variables used: `{{from_name}}`, `{{from_email}}`, `{{subject}}`, `{{message}}` — check `src/lib/sendEmail.js` for the exact names and match your template.
-3. Copy `.env.example` to `.env` and fill in:
-   ```
-   VITE_EMAILJS_SERVICE_ID=
-   VITE_EMAILJS_TEMPLATE_ID=
-   VITE_EMAILJS_PUBLIC_KEY=
-   ```
-4. Restart `npm run dev`. Until these are set, the form tells visitors it isn't connected yet instead of pretending to send.
+Create `.env` (never commit it) with:
+```
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+Template variables: `from_name`, `from_email`, `reply_to`, `subject`, `message`. Add the same three variables in Vercel under Project Settings → Environment Variables, then redeploy.
 
-These are public client-side keys; never put a private key in a `VITE_` variable.
+## Resume
+Place the PDF in `public/` and match the name in `src/data/site.js` (`resume`). The button only appears when the file is actually deployed.
 
-## Customize (search for these)
+## Other things to customize
 | What | Where |
 |---|---|
-| Email, location, bio, stats, roles | `src/data/site.js` |
-| Social links (empty URL = hidden) | `src/data/socialLinks.js` |
-| Skills and services | `src/data/skills.js` |
-| Projects, links, screenshots | `src/data/projects.js` + `src/assets/projects/` |
-| Profile photo | replace `src/assets/images/profile.svg` (or import a `.jpg`/`.webp` in Hero.jsx and About.jsx) |
-| Page title, description, Open Graph image/URL | `index.html` |
-| Colors and fonts | CSS variables at top of `src/styles/global.css` |
+| Name, tagline, intro, education/interests/goals | `src/data/site.js` |
+| Social links | `src/data/socialLinks.js` |
+| Portrait | `src/assets/images/profile.JPG` |
+| Colors and fonts | CSS variables at the top of `src/styles/global.css` |
+| Social preview image | `index.html` (`og:image`) |
 
-Placeholders to replace: the email (`hello@yourdomain.com`), the profile image, the project artwork, the stats numbers, LinkedIn/Facebook/Instagram URLs, and `og:image` / `og:url`.
+## Structure
+```
+src/
+  sections/   Hero, About, VideoWork, Process, WebDev, Skills, Contact
+  components/ Navbar, Footer, VideoCard, VideoModal, BeforeAfter, ProjectCard, ...
+  data/       site, videos, process, projects, skills, socialLinks
+  hooks/      useDialog, useActiveSection, useScrollProgress
+  lib/        sendEmail, scrollToSection
+  styles/     global, components, navbar, hero, about, video, process, web, skills, contact
+```
 
 ## Deploy
-Any static host works (Vercel, Netlify, Render Static Site, GitHub Pages): build command `npm run build`, publish directory `dist`. Add the `VITE_EMAILJS_*` variables in the host's settings.
+Vercel: framework Vite, build command `npm run build`, output directory `dist`.

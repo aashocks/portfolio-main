@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, Check, Mail, MapPin, Send } from 'lucide-react'
+import { CircleAlert, Check, Mail, MapPin, Send } from 'lucide-react'
 import Button from '../components/Button'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -79,19 +79,14 @@ export default function Contact() {
       <div className="container">
         <SectionHeading
           id="contact-title"
-          index="03"
-          label="GET IN TOUCH"
-          title="Let's Build Something Great Together."
-          description="Have an idea, a project, or an opportunity? I'm always interested in connecting with people and exploring new possibilities."
+          index="06"
+          label="Contact"
+          title="Let's Create Something Great."
+          description="Have a project in mind? Whether it's a website, promotional video, or creative editing project, I'd love to hear about it."
         />
 
         <div className="contact__grid">
           <Reveal className="contact__info">
-            <p className="contact__invite">
-              Whether it&apos;s a website, a video, or something in between, send me a message and
-              I&apos;ll get back to you.
-            </p>
-
             <ul className="contact__list">
               <li>
                 <span className="contact__icon">
@@ -216,7 +211,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                   >
-                    <AlertCircle size={18} aria-hidden="true" />
+                    <CircleAlert size={18} aria-hidden="true" />
                     <span>
                       Something went wrong and your message wasn&apos;t sent. Please try again in a
                       moment{hasRealEmail ? ' or email me directly.' : '.'}
@@ -232,7 +227,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                   >
-                    <AlertCircle size={18} aria-hidden="true" />
+                    <CircleAlert size={18} aria-hidden="true" />
                     <span>
                       The contact form isn&apos;t connected to an email service yet, so this message
                       was not sent.

@@ -1,5 +1,6 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
+import Button from './Button'
 
 // The card body is one <button> that opens the details modal. The Live / GitHub
 // links sit outside it, because a link can't be nested inside a button.
@@ -40,16 +41,16 @@ export default function ProjectCard({ project, onOpen }) {
       {liveUrl || githubUrl ? (
         <div className="project-card__links">
           {liveUrl ? (
-            <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-              <ExternalLink size={15} aria-hidden="true" /> Live Demo
+            <Button href={liveUrl} size="sm" icon={<ExternalLink size={14} aria-hidden="true" />}>
+              Live Demo
               <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </Button>
           ) : null}
           {githubUrl ? (
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-              <FaGithub aria-hidden="true" /> GitHub
+            <Button href={githubUrl} size="sm" variant="ghost" icon={<FaGithub size={14} aria-hidden="true" />}>
+              GitHub Repository
               <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </Button>
           ) : null}
         </div>
       ) : null}

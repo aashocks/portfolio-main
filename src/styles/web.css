@@ -1,0 +1,31 @@
+.web__grid { display: grid; gap: 24px; }
+.web__item { min-width: 0; }
+
+.project-card { position: relative; height: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); transition: border-color 0.3s, transform 0.4s var(--ease); }
+.project-card:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.project-card__open { display: flex; flex-direction: column; flex: 1; width: 100%; text-align: left; }
+.project-card__media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-2); }
+.project-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.project-card:hover .project-card__media img { transform: scale(1.04); }
+.project-card__category, .project-card__featured {
+  position: absolute; top: 14px; padding: 3px 9px; border-radius: 3px; background: rgba(11, 11, 12, 0.85);
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.project-card__category { left: 14px; }
+.project-card__featured { right: 14px; color: var(--accent); }
+.project-card__body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 24px 24px 18px; }
+.project-card__title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.project-card__title-row h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); text-transform: uppercase; letter-spacing: -0.03em; }
+.project-card__arrow { flex: none; color: var(--muted); transition: color 0.2s, transform 0.3s var(--ease); }
+.project-card:hover .project-card__arrow { color: var(--accent); transform: translate(3px, -3px); }
+.project-card__desc { color: var(--text-2); font-size: 0.97rem; }
+.project-card__links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 24px 24px; }
+
+@media (min-width: 760px) { .web__grid { grid-template-columns: repeat(2, 1fr); } .web__item--wide { grid-column: span 2; } }
+@media (min-width: 960px) {
+  .web__item--wide .project-card { flex-direction: row; }
+  .web__item--wide .project-card__open { flex-direction: row; align-items: stretch; }
+  .web__item--wide .project-card__media { flex: 1.25; aspect-ratio: auto; min-height: 340px; }
+  .web__item--wide .project-card__body { flex: 1; justify-content: center; padding: 40px; }
+  .web__item--wide .project-card__links { position: absolute; right: 40px; bottom: 32px; padding: 0; }
+}

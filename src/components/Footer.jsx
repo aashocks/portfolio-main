@@ -5,7 +5,9 @@ import { site } from '../data/site'
 const footerLinks = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
+  { href: '#video', label: 'Video Editing' },
+  { href: '#web', label: 'Web Development' },
+  { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -18,7 +20,7 @@ export default function Footer() {
             <a className="nav__logo" href="#home" aria-label={`${site.initials} — back to top`}>
               {site.initials}
             </a>
-            <p>Designed and developed with creativity and passion.</p>
+            <p>{site.title}. Designed and developed with creativity and passion.</p>
           </div>
 
           <nav className="footer__nav" aria-label="Footer">
@@ -34,7 +36,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>
-            © {new Date().getFullYear()} {site.initials}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <a className="footer__top-link" href="#home">
             Back to top <ArrowUp size={16} aria-hidden="true" />

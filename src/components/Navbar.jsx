@@ -9,15 +9,19 @@ import { scrollToSection } from '../lib/scrollToSection'
 const links = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'video', label: 'Video Editing' },
+  { id: 'web', label: 'Web Development' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
-const sectionIds = links.map((link) => link.id)
+// "process" (Behind the Edit) isn't a menu item; it counts as part of Video Editing.
+const sectionIds = [...links.map((link) => link.id), 'process']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const active = useActiveSection(sectionIds)
+  const currentSection = useActiveSection(sectionIds)
+  const active = currentSection === 'process' ? 'video' : currentSection
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 24))

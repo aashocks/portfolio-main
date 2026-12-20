@@ -1,56 +1,11 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ExternalLink, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import Button from './Button'
-
-const FOCUSABLE = 'a[href], button:not([disabled])'
+import { useDialog } from '../hooks/useDialog'
 
 export default function ProjectModal({ project, onClose }) {
-  const panelRef = useRef(null)
-  const closeRef = useRef(null)
-  const onCloseRef = useRef(onClose)
-
-  useEffect(() => {
-    onCloseRef.current = onClose
-  })
-
-  // Lock page scroll, move focus into the dialog, trap Tab, close on Escape,
-  // and give focus back to whatever opened the modal.
-  useEffect(() => {
-    const previouslyFocused = document.activeElement
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        onCloseRef.current()
-        return
-      }
-      if (event.key !== 'Tab' || !panelRef.current) return
-
-      const items = panelRef.current.querySelectorAll(FOCUSABLE)
-      if (!items.length) return
-      const first = items[0]
-      const last = items[items.length - 1]
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus?.()
-    }
-  }, [])
+  const { panelRef, closeRef } = useDialog(onClose)
 
   const { title, category, image, imageAlt, longDescription, tech, objectives, features, liveUrl, githubUrl } =
     project

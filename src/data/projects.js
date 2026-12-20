@@ -1,7 +1,6 @@
 import weatherImg from '../assets/projects/weather.svg'
 import nexchatImg from '../assets/projects/nexchat.svg'
 import istakkImg from '../assets/projects/istakk.svg'
-import videoImg from '../assets/projects/video.svg'
 
 // ──────────────────────────────────────────────────────────────────────────
 // All project information is edited here. Nothing else needs to change.
@@ -10,12 +9,10 @@ import videoImg from '../assets/projects/video.svg'
 //   the site never links to a page that doesn't exist. Fill them in when ready.
 // • `image`: swap the placeholder import above for a real screenshot, e.g.
 //   import weatherImg from '../assets/projects/weather.png'
-// • `categories` must use the filter names listed in `projectFilters` below.
+// • Video work lives in src/data/videos.js, not here.
 // • Objectives and features for projects other than NexChat are sample text:
 //   CUSTOMIZE them so they describe what you actually built.
 // ──────────────────────────────────────────────────────────────────────────
-
-export const projectFilters = ['All', 'Web Development', 'React Applications', 'Video Editing']
 
 export const projects = [
   {
@@ -96,30 +93,5 @@ export const projects = [
     ],
     liveUrl: '', // CUSTOMIZE
     githubUrl: 'https://github.com/aashocks/istakk-inventory-management-php', // CUSTOMIZE
-  },
-  {
-    id: 'video-editing',
-    title: 'Creative Video Editing',
-    category: 'Video Editing',
-    categories: ['Video Editing'],
-    featured: false,
-    image: videoImg,
-    imageAlt: 'Video editing timeline (placeholder artwork)',
-    description:
-      'A collection of creative video editing work demonstrating visual storytelling, transitions, pacing, and editing techniques.',
-    longDescription:
-      'A selection of edited videos that showcase storytelling through pacing, transitions, and visual style, from short-form content to longer pieces.',
-    tech: ['Video Editing', 'Motion Graphics', 'Transitions', 'Storytelling'],
-    objectives: [
-      'Tell a clear story through pacing and rhythm.',
-      'Use transitions and motion to support the message, not distract from it.',
-    ],
-    features: [
-      'Cuts, pacing, and narrative structure',
-      'Transitions and motion graphics',
-      'Colour and visual polish',
-    ],
-    liveUrl: '', // CUSTOMIZE: link to your reel or channel
-    githubUrl: '',
   },
 ]
