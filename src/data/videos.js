@@ -136,41 +136,6 @@ export const videoCategories = [
       },
     ],
   },
-  {
-    id: 'motion',
-    letter: 'D',
-    title: 'Motion Graphics',
-    blurb:
-      'Kinetic typography, animated text, logo animations, and creative transitions and visual effects.',
-    projects: [
-      {
-        id: 'motion-01',
-        title: 'Kinetic Typography',
-        category: 'Motion Graphics',
-        description: 'Slot for kinetic typography or animated text.',
-        duration: '',
-        software: [],
-        thumbnail: '',
-        src: '',
-        embed: '',
-        preview: '',
-        slot: 'public/video/motion-01.mp4',
-      },
-      {
-        id: 'motion-02',
-        title: 'Logo Animation & Transitions',
-        category: 'Motion Graphics',
-        description: 'Slot for a logo animation or creative transitions reel.',
-        duration: '',
-        software: [],
-        thumbnail: '',
-        src: '',
-        embed: '',
-        preview: '',
-        slot: 'public/video/motion-02.mp4',
-      },
-    ],
-  },
 ]
 
 export const isSample = (video) => !video.src && !video.embed

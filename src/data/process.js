@@ -35,13 +35,4 @@ export const processItems = [
     alt: '',
     slot: 'public/process/sound-demo.mp3',
   },
-  {
-    id: 'motion',
-    type: 'video',
-    title: 'Motion Graphics',
-    description: 'A short loop of an animated title or graphic, built from scratch.',
-    src: '', // CUSTOMIZE: '/process/motion-demo.mp4'
-    alt: 'Motion graphics example',
-    slot: 'public/process/motion-demo.mp4',
-  },
 ]

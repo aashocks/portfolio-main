@@ -47,7 +47,7 @@ export default function Process() {
           index="03"
           label="Process"
           title="Behind the Edit"
-          description="How raw footage becomes the final video: color correction and grading, sound design, and motion graphics."
+          description="How raw footage becomes the final video: color correction and grading, and sound design."
         />
 
         <Reveal>

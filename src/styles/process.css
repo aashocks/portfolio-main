@@ -48,5 +48,5 @@
 .process-card__note { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); overflow-wrap: anywhere; }
 .process-card__audio audio { width: 100%; }
 
-@media (min-width: 900px) { .process__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .process__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .compare { aspect-ratio: 4 / 3; } }

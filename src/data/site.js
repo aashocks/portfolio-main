@@ -31,7 +31,7 @@ export const site = {
     },
     {
       label: 'Creative interests',
-      text: 'Commercial and social content, cinematic storytelling, motion graphics, color grading, and sound design.',
+      text: 'Commercial and social content, cinematic storytelling, color grading, and sound design.',
     },
     {
       label: 'Professional goals',

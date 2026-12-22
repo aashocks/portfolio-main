@@ -3,7 +3,7 @@
 A dark, cinematic, responsive portfolio built with **React 19, Vite and Framer Motion**.
 
 ## Sections
-Hero with showreel · About · Selected Video Work (4 categories) · Behind the Edit (before/after slider) · Web Development · Skills & Software · Contact
+Hero with showreel · About · Selected Video Work (3 categories) · Behind the Edit (before/after slider) · Web Development · Skills & Software · Contact
 
 Plus: sticky navigation with an animated active indicator, scroll progress bar, back-to-top button, short loader, custom cursor (desktop mouse only), resume download, EmailJS contact form, SEO/Open Graph tags, keyboard-accessible modals, and `prefers-reduced-motion` support.
 
@@ -28,7 +28,7 @@ Video cards and the showreel are **sample slots** until you add real media. Each
 Use only footage you shot or have the rights to use, edited by you.
 
 ## Behind the Edit
-`src/data/process.js` controls the before/after slider (`before` / `after` images), the timeline screenshot, the sound-design clip, and the motion-graphics loop. Put files in `public/process/`.
+`src/data/process.js` controls the before/after slider (`before` / `after` images), the timeline screenshot, and the sound-design clip. Put files in `public/process/`.
 
 ## Web projects
 Edit `src/data/projects.js`. Leave `liveUrl` or `githubUrl` as `''` to hide that button. Replace the placeholder artwork in `src/assets/projects/` with real screenshots and update the imports at the top of the file.

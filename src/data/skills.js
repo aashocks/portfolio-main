@@ -6,7 +6,6 @@ import {
   Scissors,
   Share2,
   Smartphone,
-  Sparkles,
   Volume2,
 } from 'lucide-react'
 import { FaCss3Alt, FaGitAlt, FaHtml5, FaJs, FaReact } from 'react-icons/fa'
@@ -24,7 +23,6 @@ export const videoSkills = [
   { label: 'Video Cutting and Sequencing', icon: Scissors },
   { label: 'Color Correction and Grading', icon: Palette },
   { label: 'Sound Design', icon: Volume2 },
-  { label: 'Motion Graphics', icon: Sparkles },
   { label: 'Keyframing', icon: Diamond },
   { label: 'Masking and Transitions', icon: Layers },
   { label: 'Social Media Video Editing', icon: Share2 },
