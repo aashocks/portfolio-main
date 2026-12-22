@@ -106,7 +106,7 @@ export const videoCategories = [
     letter: 'C',
     title: 'Cinematic & Storytelling',
     blurb:
-      'Travel montages, cinematic lifestyle videos, mini documentaries, and visual storytelling projects.',
+      'Travel montages, cinematic lifestyle videos, gaming montages, and visual storytelling projects.',
     projects: [
       {
         id: 'cinematic-01',
@@ -123,9 +123,9 @@ export const videoCategories = [
       },
       {
         id: 'cinematic-02',
-        title: 'Mini Documentary',
+        title: 'Gaming Montage',
         category: 'Cinematic & Storytelling',
-        description: 'Slot for a mini documentary or visual storytelling piece.',
+        description: 'Slot for a gaming montage or highlight edit.',
         duration: '',
         software: [],
         thumbnail: '',
